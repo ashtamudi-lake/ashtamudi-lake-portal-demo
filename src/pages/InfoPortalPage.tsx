@@ -55,7 +55,7 @@ export function InfoPortalPage() {
             </div>
             <div className="md:col-span-5 space-y-3">
               <img
-                src="/images/ashtamudi-mangrove.jpg"
+                src={`${import.meta.env.BASE_URL}images/ashtamudi-mangrove.jpg`}
                 alt="Mangrove arch and traditional boat in Ashtamudi Lake, Kollam"
                 className="w-full h-64 object-cover rounded-md border border-[#D4E0DA]"
               />
@@ -192,7 +192,7 @@ export function InfoPortalPage() {
           {section === 'conservation' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pb-2">
               <img
-                src="/images/ashtamudi-mangrove.jpg"
+                src={`${import.meta.env.BASE_URL}images/ashtamudi-mangrove.jpg`}
                 alt="Ashtamudi mangrove conservation"
                 className="w-full h-56 object-cover rounded-md border border-[#D4E0DA]"
               />

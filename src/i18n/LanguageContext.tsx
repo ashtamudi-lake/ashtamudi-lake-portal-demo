@@ -11,6 +11,7 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLang] = useState<Lang>('en');
+  React.useEffect(() => { document.documentElement.lang = lang; }, [lang]);
 
   const t = (key: string): string => {
     return TRANSLATIONS[lang][key] ?? TRANSLATIONS.en[key] ?? key;

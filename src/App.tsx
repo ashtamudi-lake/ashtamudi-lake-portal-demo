@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { AuthProvider } from './context/AuthContext';
 import { GovHeader } from './components/layout/GovHeader';
@@ -16,7 +16,7 @@ export function App() {
   return (
     <LanguageProvider>
       <AuthProvider>
-        <BrowserRouter>
+        <HashRouter>
           <div className="min-h-screen flex flex-col bg-[#F4F7F5]">
             <GovHeader />
             <main className="flex-1">
@@ -35,7 +35,7 @@ export function App() {
             </main>
             <GovFooter />
           </div>
-        </BrowserRouter>
+        </HashRouter>
       </AuthProvider>
     </LanguageProvider>
   );

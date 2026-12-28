@@ -1,0 +1,202 @@
+/* Shared public portal */
+:root {
+  --pine: #073f37;
+  --lagoon: #006b58;
+  --mist: #e5f3ed;
+  --muted: #49615b;
+  --rule: #d6e3de;
+  --paper: #fafbf8;
+  --display: Georgia, 'Times New Roman', 'Noto Sans Malayalam', serif;
+  scroll-padding-top: 100px;
+}
+.lake-wrap { width: min(1216px, 90%); margin-inline: auto; }
+:is(.mast, .office-bar, .lake-footer) button { cursor: pointer; }
+:is(.office-bar, .lake-footer, .quick-actions) :focus-visible { outline: 3px solid #efa932; outline-offset: -3px; }
+.office-bar { background: var(--pine); color: white; font-size: 13px; }
+.office-bar .lake-wrap { min-height: 36px; }
+.office-tools, .language, .lake-brand, .employee, .employee a, .employee button, .mobile-tools button {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.office-tools { gap: 22px; }
+.office-tools button { padding-left: 20px; border-left: 1px solid #ffffff55; }
+.language { font-weight: 600; white-space: nowrap; }
+.mobile-tools { flex-shrink: 0; }
+.mast { position: sticky; top: 0; z-index: 40; color: var(--pine); background: white; box-shadow: 0 1px 0 #003c321a; }
+.mast .lake-wrap { min-height: 82px; }
+.lake-brand { gap: 12px; font-weight: 700; font-size: 22px; line-height: 1.2; letter-spacing: -.025em; }
+.lake-brand small { display: block; color: var(--muted); font-weight: 500; font-size: 14px; margin-top: 4px; letter-spacing: normal; }
+.mast nav { display: flex; align-items: center; gap: clamp(16px, 2vw, 36px); font-size: 15px; font-weight: 600; }
+.mast nav a, .nav-group button { display: flex; align-items: center; min-height: 44px; gap: 5px; }
+.mast nav a:hover, .nav-group button:hover, .mast .active { color: var(--lagoon); }
+.mast .active { box-shadow: inset 0 -2px var(--lagoon); }
+.nav-group { position: relative; }
+.nav-group button[aria-expanded=true] svg { transform: rotate(180deg); }
+.nav-links { position: absolute; top: 100%; right: 0; width: 260px; background: white; border: 1px solid var(--rule); padding: 8px; border-radius: 12px; box-shadow: 0 14px 36px #01292222; }
+.nav-links a { padding: 8px 12px; border-radius: 6px; }
+.nav-links a:hover { background: var(--mist); }
+.employee a { border: 1px solid #9abeb3; padding: 6px 16px; border-radius: 9px; }
+.employee a:hover, .mobile-tools button:hover { background: var(--mist); }
+.employee button, .mobile-tools button { min-width: 44px; min-height: 44px; }
+.mobile-tools, .mobile-contact { display: none; }
+:lang(ml).mast, :lang(ml).lake-home { overflow-wrap: anywhere; }
+:lang(ml) .lake-brand { font-size: 18px; line-height: 1.5; letter-spacing: normal; }
+:lang(ml) .mast nav { font-size: 14px; gap: 16px; }
+@media (min-width: 1200px) {
+  :lang(ml) .lake-brand { flex: none; font-size: 16px; }
+  :lang(ml) .lake-brand small { font-size: 12px; }
+  :lang(ml) .mast nav > a, :lang(ml) .nav-group button, :lang(ml) .employee a { white-space: nowrap; }
+}
+
+/* Lake panorama and services */
+.lake-home { background: var(--paper); color: var(--pine); padding-bottom: 56px; }
+.lake-hero {
+  position: relative; isolation: isolate; display: flex; align-items: center;
+  background: #052f2c; color: white; min-height: clamp(390px, 31vw, 500px); padding: 60px 0 106px;
+}
+.lake-hero img { position: absolute; right: 0; top: 0; width: 70%; height: 100%; object-fit: cover; object-position: center 58%; z-index: -2; }
+.lake-hero::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, #052f2c 5%, #052f2c 30%, #052f2cc7 41%, #052f2c00 65%), linear-gradient(0deg, #04282473, transparent 38%);
+}
+.lake-location { display: flex; gap: 8px; align-items: center; color: #ffda91; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; font-size: 14px; }
+.lake-hero h1 { font: 500 clamp(54px, 5.5vw, 88px)/1.1 var(--display); letter-spacing: -.045em; margin: 14px 0 16px; }
+.lake-hero p { font-size: 20px; line-height: 1.55; max-width: min(460px, 43%); color: #f2faf7; text-wrap: pretty; }
+.quick-actions {
+  position: relative; display: grid; grid-template-columns: repeat(3, 1fr); margin-top: -55px;
+  background: white; border-radius: 16px; box-shadow: 0 10px 32px #05372e12, 0 2px 5px #05372e0d;
+}
+.quick-actions a { display: flex; align-items: center; gap: 16px; padding: 26px; min-height: 116px; transition: background .2s; }
+.quick-actions a:hover { background: #f2f9f6; }
+.quick-actions a:first-child { color: white; background: var(--lagoon); border-radius: 16px 0 0 16px; }
+.quick-actions a:first-child:hover { background: #005547; }
+.quick-actions a:last-child { border-radius: 0 16px 16px 0; position: relative; }
+.quick-actions a:last-child::before { content: ''; position: absolute; left: 0; height: 54%; border-left: 1px solid var(--rule); }
+.action-symbol { flex: none; display: grid; place-items: center; width: 54px; height: 54px; background: var(--mist); border-radius: 50%; color: var(--lagoon); }
+.quick-actions a:first-child .action-symbol { background: #ffffff24; color: white; }
+.quick-actions strong { font-size: 21px; line-height: 1.3; }
+.quick-actions small { display: block; font-size: 15px; margin-top: 3px; line-height: 1.35; color: var(--muted); }
+.quick-actions a:first-child small { color: #e6fff6; }
+.action-arrow, .lake-news svg { margin-left: auto; flex: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .action-arrow { transition: transform .2s; }
+  .quick-actions a:hover .action-arrow { transform: translateX(4px); }
+}
+
+/* News, introduction and metrics */
+.lake-content { display: grid; grid-template-columns: 1.25fr 1fr; gap: 5%; margin-block: 56px; }
+.lake-home h2 { font: 600 clamp(26px, 2.1vw, 34px)/1.25 var(--display); letter-spacing: -.035em; }
+.lake-about { display: grid; grid-template-columns: 39% 1fr; gap: 28px; align-items: start; }
+.lake-about img { width: 100%; height: 100%; object-fit: cover; object-position: 64% center; border-radius: 14px; max-height: 360px; }
+.lake-about p { margin: 14px 0 8px; color: var(--muted); line-height: 1.7; font-size: 17px; }
+.more-link, .lake-heading, .lake-news a, .demo-bar { display: flex; align-items: center; gap: 8px; }
+.more-link { display: inline-flex; color: var(--lagoon); font-weight: 600; min-height: 44px; flex-shrink: 0; }
+.more-link:hover, .lake-footer a:hover, .demo-bar button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.lake-heading, .demo-bar { justify-content: space-between; flex-wrap: wrap; }
+.lake-news li + li { border-top: 1px solid var(--rule); }
+.lake-news a { gap: 16px; padding: 13px 0; font-weight: 600; line-height: 1.35; }
+.lake-news a:hover { color: var(--lagoon); }
+.lake-news time { flex: none; display: grid; text-align: center; padding: 5px; min-width: 52px; background: var(--mist); border-radius: 9px; font-size: 12px; text-transform: uppercase; }
+.lake-news b { font-size: 20px; line-height: 1.2; }
+.lake-news small { display: block; color: var(--muted); font-weight: 400; margin-top: 4px; }
+.lake-stats { background: #e8f2ee; border-radius: 16px; padding: 28px 36px; }
+.lake-stats dl { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; margin-top: 18px; }
+.lake-stats dl div { display: flex; flex-direction: column-reverse; justify-content: end; padding-left: 16px; border-left: 2px solid #97c5b5; }
+.lake-stats dd { font-size: 36px; line-height: 1.2; font-weight: 600; }
+:lang(ml) .lake-home :is(h1,h2,strong,.lake-location) { letter-spacing: normal; line-height: 1.55; }
+:lang(ml) .lake-hero h1 { font-size: clamp(32px, 4vw, 64px); }
+:lang(ml) .lake-home h2 { font-size: 22px; }
+:lang(ml) .quick-actions strong { font-size: 17px; }
+:lang(ml) .lake-home :is(small, p, .lake-news a) { line-height: 1.7; }
+
+/* Footer */
+.lake-footer { background: #073c35; color: #d4e8e2; padding-top: 42px; font-size: 15px; }
+.footer-links { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 36px; padding-bottom: 32px; }
+.footer-links section { max-width: 355px; }
+.footer-links h2 { color: white; font-weight: 600; margin-bottom: 10px; font-size: 18px; }
+.footer-links section > svg { margin-bottom: 14px; }
+.footer-links a, .demo-bar button { display: flex; gap: 10px; align-items: center; min-height: 36px; width: fit-content; }
+.demo-bar { border-top: 1px solid #ffffff33; padding-block: 12px; font-size: 13px; }
+
+
+@media (max-width: 1199px) {
+  .mast nav { display: none; }
+  .mobile-tools { display: flex; gap: 6px; align-items: center; }
+  .office-tools .language { display: none; }
+  .mast nav.is-open {
+    display: block; position: absolute; top: 100%; inset-inline: 0; padding: 12px 5% 24px;
+    background: white; max-height: calc(100dvh - 140px); overflow-y: auto; overscroll-behavior: contain;
+    box-shadow: 0 16px 20px #062c2622; border-top: 1px solid var(--rule);
+  }
+  .nav-group button { width: 100%; justify-content: space-between; }
+  .nav-links { position: static; width: 100%; box-shadow: none; background: var(--paper); }
+  .mobile-contact { display: block; font-size: 14px; font-weight: 400; }
+  .employee { justify-content: start; margin: 14px 0; }
+  .quick-actions a { gap: 10px; padding: 20px 16px; }
+  .action-symbol { width: 44px; height: 44px; }
+  .quick-actions strong { font-size: 18px; }
+  .quick-actions small { font-size: 14px; }
+  .lake-about { gap: 18px; grid-template-columns: 35% 1fr; }
+  .lake-content { gap: 4%; }
+}
+@media (min-width: 1200px) and (max-width: 1420px) {
+  :lang(ml) .mast nav { gap: 12px; font-size: 13px; }
+  :lang(ml) .lake-brand small { display: none; }
+}
+@media (max-width: 959px) {
+  .lake-content { grid-template-columns: 1fr; gap: 32px; margin-block: 36px; }
+  .lake-about { order: 1; }
+  .lake-about img { max-height: 260px; }
+  .lake-stats dl { grid-template-columns: 1fr 1fr; }
+  .footer-links { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .footer-links section:first-child { grid-column: 1 / -1; max-width: none; }
+  .quick-actions { grid-template-columns: 1fr; margin-top: -30px; }
+  .quick-actions a { padding: 14px 20px; min-height: 80px; gap: 14px; }
+  .quick-actions a:first-child { border-radius: 14px 14px 0 0; }
+  .quick-actions a:last-child { border-radius: 0 0 14px 14px; }
+  .quick-actions a:last-child::before { top: 0; left: 5%; width: 90%; border-top: 1px solid var(--rule); border-left: none; }
+  .lake-hero { min-height: 340px; padding: 48px 0 78px; }
+  .lake-hero p { font-size: 17px; max-width: 48%; }
+  .lake-hero h1 { font-size: 46px; }
+}
+@media (max-width: 700px) {
+  .lake-wrap { width: calc(100% - 32px); }
+  .office-tools, .lake-brand small, .mobile-tools .language svg { display: none; }
+  .office-bar .lake-wrap { justify-content: center; font-size: 12px; min-height: 30px; text-align: center; }
+  .mast .lake-wrap { min-height: 68px; }
+  .lake-brand { font-size: clamp(16px, 4.7vw, 21px); gap: 7px; }
+  .lake-brand svg { width: 36px; height: 36px; }
+  :lang(ml) .lake-brand { font-size: 15px; }
+  .mobile-tools { gap: 0; margin-right: -8px; font-size: 13px; }
+  .mobile-tools .language { color: var(--lagoon); padding-inline: 4px; }
+  .lake-hero { min-height: 345px; align-items: end; padding: 150px 0 58px; }
+  .lake-hero img { width: 100%; height: 78%; object-position: center 68%; }
+  .lake-hero::before { background: linear-gradient(0deg, #052f2c 23%, #052f2cf0 31%, #032c298c 55%, transparent 78%); }
+  .lake-location { font-size: 12px; gap: 5px; }
+  .lake-hero h1 { font-size: clamp(36px, 10.6vw, 50px); margin: 6px 0 8px; }
+  .lake-hero p { max-width: 420px; font-size: 16px; line-height: 1.45; }
+  .quick-actions a { padding: 14px; gap: 12px; }
+  .quick-actions small { font-size: 13px; }
+  .action-symbol { width: 40px; height: 40px; }
+  .action-symbol svg { width: 22px; }
+  .lake-about, .footer-links { grid-template-columns: 1fr; }
+  .lake-about img { height: 195px; }
+  .lake-news a { gap: 12px; }
+  .lake-stats { padding: 18px; }
+  .lake-stats dl { font-size: 14px; gap: 18px 8px; }
+  .lake-stats dl div { padding-left: 10px; }
+  .lake-home { padding-bottom: 32px; }
+  .footer-links a, .demo-bar button { min-height: 44px; }
+  .demo-bar { flex-direction: column; align-items: start; }
+  :lang(ml) .quick-actions small { display: none; }
+  :lang(ml) .quick-actions strong { font-size: 15px; }
+  :lang(ml) .lake-hero p { font-size: 15px; }
+  :lang(ml) .lake-home h2 { font-size: 18px; }
+  :lang(ml) .more-link { font-size: 14px; }
+}
+@media (max-width: 365px) {
+  .lake-brand svg { width: 30px; }
+  .mobile-tools { font-size: 12px; }
+  .quick-actions a { padding: 12px; gap: 9px; }
+  .quick-actions small { display: none; }
+  .lake-hero h1 { font-size: 34px; }
+}
