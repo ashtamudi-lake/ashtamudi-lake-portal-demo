@@ -1,0 +1,32 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-sans: "Source Sans 3", "Noto Sans Malayalam", system-ui, -apple-system, sans-serif;
+  --color-gov-green-950: #0A2E23;
+  --color-gov-green-900: #0F3F30;
+  --color-gov-green-800: #14533F;
+  --color-gov-green-700: #1B6B51;
+  --color-gov-green-600: #228263;
+  --color-gov-green-100: #E6F2EC;
+  --color-gov-green-50: #F2F8F5;
+  --color-gov-gold: #B68425;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: #1A2622;
+  background-color: #F4F7F5;
+}
+
+/* Crisp government focus ring */
+:focus-visible {
+  outline: 2px solid #1B6B51;
+  outline-offset: 2px;
+}
+
+/* Ensure Leaflet map tiles and controls stay beneath modals/nav */
+.leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 1;
+}
