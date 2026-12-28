@@ -41,7 +41,7 @@ export function GovHeader() {
     setGroup('');
   }
 
-  useEffect(close, [pathname]);
+  useEffect(() => { close(); window.scrollTo(0, 0); }, [pathname]);
   useEffect(() => {
     function dismiss(event: Event) {
       if (!header.current?.contains(event.target as Node)) close();

@@ -1,3 +1,4 @@
+import { useLanguage } from '../i18n/LanguageContext';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Building2, Lock, ShieldCheck, UserCheck } from 'lucide-react';
@@ -6,6 +7,7 @@ import { grievanceStore } from '../services/grievanceStore';
 import type { DemoUser } from '../types/portal';
 
 export function EmployeeLoginPage() {
+  const { t } = useLanguage();
   const { loginAsUser, loginWithEmail } = useAuth();
   const navigate = useNavigate();
   const demoUsers = grievanceStore.getDemoUsers();
@@ -21,6 +23,10 @@ export function EmployeeLoginPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    if (!email.trim() || !password) {
+      setError('Complete all required fields.');
+      return;
+    }
     const matched = loginWithEmail(email);
     if (!matched) {
       setError('Official email not recognized. Use one of the demo official accounts on the right.');
@@ -30,7 +36,7 @@ export function EmployeeLoginPage() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+    <div className="login-page max-w-5xl mx-auto px-4 sm:px-6 py-10">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Standard Official Login Form */}
         <div className="lg:col-span-6 bg-white rounded-lg border border-[#D8E2DD] p-6">
@@ -39,27 +45,28 @@ export function EmployeeLoginPage() {
               <Lock className="w-5 h-5 text-[#14533F]" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-[#0F3F30]">Official / Employee Login</h2>
+              <h2 className="text-xl font-bold text-[#0F3F30]">{t('Official / Employee Login')}</h2>
               <p className="text-xs text-[#556B62]">
-                AWMU Secretariat, Kollam Collectorate & Line Departments
+                {t('AWMU Secretariat, Kollam Collectorate & Line Departments')}
               </p>
             </div>
           </div>
 
           {error && (
             <div className="mb-4 rounded border border-[#E5B2B2] bg-[#FDF1F1] px-3.5 py-2.5 text-xs text-[#8F1D1D] font-medium">
-              {error}
+              {t(error)}
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form noValidate onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-semibold text-[#243830] mb-1">
-                Government Email ID
+              <label htmlFor="email" className="block text-sm font-semibold text-[#243830] mb-1">
+                {t('Government Email ID')}
               </label>
               <input
                 type="email"
                 required
+                id="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full rounded border border-[#C6D4CD] px-3 py-2 text-sm"
@@ -67,12 +74,13 @@ export function EmployeeLoginPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-[#243830] mb-1">
-                Password
+              <label htmlFor="password" className="block text-sm font-semibold text-[#243830] mb-1">
+                {t('Password')}
               </label>
               <input
                 type="password"
                 required
+                id="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full rounded border border-[#C6D4CD] px-3 py-2 text-sm"
@@ -83,12 +91,14 @@ export function EmployeeLoginPage() {
               type="submit"
               className="w-full py-2.5 rounded bg-[#14533F] hover:bg-[#0F3F30] text-white text-sm font-semibold cursor-pointer"
             >
-              Sign In to Official Portal
+              {t('Sign In to Official Portal')}
             </button>
           </form>
 
           <p className="mt-4 text-xs text-[#5B7067] leading-relaxed">
-            Authorized personnel only. All grievance assignments, field inspection entries, and Action-Taken Report reviews are logged for audit compliance.
+            {t(
+              'Authorized personnel only. All grievance assignments, field inspection entries, and Action-Taken Report reviews are logged for audit compliance.',
+            )}
           </p>
         </div>
 
@@ -97,10 +107,12 @@ export function EmployeeLoginPage() {
           <div className="border-b border-[#E7EFEA] pb-3 mb-4">
             <h3 className="text-base font-bold text-[#0F3F30] flex items-center gap-2">
               <UserCheck className="w-4 h-4 text-[#14533F]" />
-              Quick Demo Access (Presentation Mode)
+              {t('Quick Demo Access (Presentation Mode)')}
             </h3>
             <p className="text-xs text-[#556B62] mt-1">
-              Select a role below to preview the Collectorate AWMU Admin workflow or a Line Department Field Inspector workflow in one click.
+              {t(
+                'Select a role below to preview the Collectorate AWMU Admin workflow or a Line Department Field Inspector workflow in one click.',
+              )}
             </p>
           </div>
 
@@ -124,13 +136,13 @@ export function EmployeeLoginPage() {
                     )}
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-[#0F3F30]">{u.fullName}</p>
-                    <p className="text-xs text-[#4C6158]">{u.designation}</p>
+                    <p className="text-sm font-bold text-[#0F3F30]">{t(u.fullName)}</p>
+                    <p className="text-xs text-[#4C6158]">{t(u.designation)}</p>
                     <p className="text-[11px] text-[#667C73] mt-0.5">{u.email}</p>
                   </div>
                 </div>
                 <span className="shrink-0 px-2.5 py-1 rounded text-xs font-semibold bg-[#14533F] text-white">
-                  Enter →
+                  {t('Enter →')}
                 </span>
               </button>
             ))}

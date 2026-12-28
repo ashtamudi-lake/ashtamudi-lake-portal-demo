@@ -157,7 +157,7 @@ export const TRANSLATIONS: Record<Lang, Record<string, string>> = {
     st_ASSIGNED: 'വകുപ്പിന് കൈമാറി',
     st_UNDER_INSPECTION: 'സ്ഥലപരിശോധനയിൽ',
     st_ACTION_IN_PROGRESS: 'നടപടി പുരോഗമിക്കുന്നു',
-    st_ATR_SUBMITTED: 'ATR സമർപ്പിച്ചു',
+    st_ATR_SUBMITTED: 'നടപടി റിപ്പോർട്ട് സമർപ്പിച്ചു',
     st_RESOLVED: 'പരിഹരിച്ചു',
     st_CLOSED: 'അവസാനിപ്പിച്ചു',
     st_REJECTED: 'നിരസിച്ചു',

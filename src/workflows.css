@@ -1,0 +1,295 @@
+/* Shared controls for public and staff workflows */
+main > :not(.lake-home) {
+  color: var(--pine);
+  overflow-wrap: anywhere;
+}
+main > :not(.lake-home) h2:not(.sr-only) {
+  font: 600 clamp(1.55rem, 2.6vw, 2.2rem)/1.24 var(--display);
+  letter-spacing: -0.025em;
+}
+main > :not(.lake-home) h3 {
+  font-size: 1.14rem;
+  line-height: 1.45;
+}
+main > :not(.lake-home) .rounded-lg {
+  border-radius: 16px;
+  box-shadow: 0 5px 16px #073f3706;
+}
+main > :not(.lake-home) :is(button, select) {
+  cursor: pointer;
+}
+main > :not(.lake-home) :is(button, select, input:not([type='checkbox'], [type='file']), textarea) {
+  min-height: 44px;
+  border-radius: 9px;
+  max-width: 100%;
+}
+main > :not(.lake-home) :is(input:not([type='checkbox']), select, textarea) {
+  font-size: 16px;
+  min-width: 0;
+}
+main > :not(.lake-home) input[type='checkbox'] {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  accent-color: var(--lagoon);
+}
+main > :not(.lake-home) :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--lagoon);
+  outline-offset: 2px;
+}
+main label:focus-within:has(input[type='file']) {
+  outline: 2px solid var(--lagoon);
+}
+main > :not(.lake-home) .grid > * {
+  min-width: 0;
+}
+main > :not(.lake-home) :is(.text-sm, .text-xs) {
+  line-height: 1.55;
+}
+main > :not(.lake-home) :is(button[type='submit'], .selected-pin) {
+  font-weight: 600;
+  font-size: 16px;
+}
+:lang(ml) main > :not(.lake-home) :is(h2:not(.sr-only), h3, h4, label, p, button, span, td, th, summary) {
+  line-height: 1.7;
+  letter-spacing: normal;
+}
+:lang(ml) main > :not(.lake-home) h2:not(.sr-only) {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+}
+:lang(ml) main > :not(.lake-home) .whitespace-nowrap {
+  white-space: normal;
+}
+.steps,
+.view-switch {
+  display: flex;
+  margin: 0 0 18px;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 14px;
+  background: #dfece6;
+  font-weight: 600;
+}
+.steps li,
+.view-switch button {
+  flex: 1;
+}
+.steps button {
+  width: 100%;
+  padding: 6px;
+}
+.steps button:disabled {
+  cursor: default;
+}
+.steps [aria-current] button,
+.view-switch [aria-pressed='true'] {
+  color: white;
+  background: var(--lagoon);
+}
+.review,
+.selected-pin {
+  display: block;
+  background: #e5f3ed;
+  padding: 16px 20px;
+  border-left: 4px solid var(--lagoon);
+  border-radius: 8px;
+  margin-block: 16px;
+  line-height: 1.65;
+}
+.review h3 {
+  font-weight: 700;
+}
+.review p {
+  white-space: pre-wrap;
+}
+.wizard-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+.wizard-controls button,
+.pin-button {
+  background: white;
+  border: 1px solid var(--rule);
+  padding: 8px 16px;
+  font-weight: 600;
+}
+.wizard-controls button[type='submit'] {
+  flex: 1;
+  padding: 14px;
+  color: white;
+  background: var(--lagoon);
+}
+.wizard-controls button[type='submit']:hover {
+  background: var(--pine);
+}
+.wizard-controls button:disabled {
+  opacity: 0.65;
+}
+.wizard button[aria-label] {
+  min-width: 44px;
+}
+.wizard [role='alert'] {
+  font-weight: 600;
+}
+.tracking ol li:first-child {
+  background: #f3faf7;
+  border-radius: 8px;
+  padding-block: 12px;
+}
+.tracking button[aria-label] {
+  min-width: 38px;
+}
+.map-filters select {
+  flex: 1 1 200px;
+}
+.map-filters label {
+  min-height: 44px;
+  margin-left: 0;
+}
+.leaflet-popup-content {
+  overflow-wrap: anywhere;
+  font: 500 14px/1.6 var(--font-sans);
+}
+.leaflet-container .leaflet-control-zoom a {
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+}
+.analytics summary {
+  cursor: pointer;
+  padding: 15px 20px;
+  background: var(--pine);
+  color: white;
+  font-weight: 600;
+  border-radius: 12px;
+}
+.analytics > div {
+  margin-top: 16px;
+}
+.staff .text-xs,
+.login-page .text-xs {
+  font-size: 14px;
+}
+.staff .grid button.text-left:hover {
+  background: var(--mist);
+}
+.staff button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.info-page p,
+.info-page li {
+  line-height: 1.75;
+}
+.info-table thead {
+  background: var(--mist);
+}
+.info-table td {
+  line-height: 1.55;
+}
+@media (min-width: 1024px) {
+  .view-switch {
+    display: none;
+  }
+  .staff .more-link {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  main > :not(.lake-home) {
+    padding-top: 20px;
+  }
+  main > :not(.lake-home) :is(.p-5, .p-6) {
+    padding: 16px;
+  }
+  .map-filters {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 12px;
+  }
+  .map-filters > div:first-child {
+    display: none;
+  }
+  .map-filters select {
+    width: 100%;
+    padding-inline: 5px;
+  }
+  .map-filters select:first-of-type,
+  .map-filters label {
+    grid-column: 1 / -1;
+  }
+  .view-switch {
+    margin-bottom: 0;
+    scroll-margin-top: 82px;
+  }
+  .info-table :is(table, tbody, tr, td) {
+    display: block;
+    width: 100%;
+  }
+  .info-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .info-table tr {
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 14px;
+  }
+  .info-table td {
+    text-align: left;
+    padding: 6px;
+  }
+  .info-table td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .info-table td:first-child {
+    background: var(--mist);
+    border-radius: 6px;
+    font-size: 16px;
+  }
+  .login-page button.text-left {
+    flex-wrap: wrap;
+  }
+  .login-page button.text-left > span {
+    margin-left: auto;
+  }
+  .staff .text-right {
+    text-align: left;
+  }
+  .staff .grid button {
+    white-space: normal;
+  }
+  .staff .flex:has(input[type='text']) {
+    flex-wrap: wrap;
+  }
+  .staff .flex:has(input[type='text']) input {
+    flex-basis: 100%;
+  }
+  .steps {
+    font-size: 14px;
+  }
+  :lang(ml) .steps {
+    font-size: 12px;
+  }
+  .wizard label:has(input[type='checkbox']) {
+    min-height: 44px;
+  }
+}
+
+.wizard [aria-invalid='true'] {
+  border-color: #a41222;
+}
+.staff .grid .text-left {
+  overflow-wrap: anywhere;
+}
