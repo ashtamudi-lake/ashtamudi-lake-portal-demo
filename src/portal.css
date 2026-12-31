@@ -200,3 +200,22 @@
   .quick-actions small { display: none; }
   .lake-hero h1 { font-size: 34px; }
 }
+
+.development-credit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid #d6e5df;
+  background: #f2f8f5;
+  color: #48655b;
+  font-size: .875rem;
+  line-height: 1.55;
+}
+.development-credit img { flex: none; }
+.development-credit strong { display: block; color: #164c40; font-weight: 600; }
+.development-credit a { color: #266052; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 500px) {
+  .development-credit { flex-direction: column; gap: .5rem; text-align: center; }
+}

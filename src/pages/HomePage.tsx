@@ -81,5 +81,13 @@ export function HomePage() {
         <dl>{counts.map(([key, value]) => <div key={key}><dt>{t(key)}</dt><dd>{value}</dd></div>)}</dl>
       </section>
     </div>
+    <div className="development-credit" lang={lang}>
+      <img src={photos + 'tkmce.png'} alt="" width="52" height="52" />
+      <div>
+        <span>{lang === 'ml' ? 'ഈ പോർട്ടൽ വികസിപ്പിക്കുന്നത്' : 'Being developed by the'}</span>
+        <strong>{lang === 'ml' ? 'കമ്പ്യൂട്ടർ സയൻസ് ആൻഡ് എൻജിനീയറിങ് വകുപ്പ്' : 'Department of Computer Science and Engineering'}</strong>
+        <a href="https://tkmce.ac.in/">{lang === 'ml' ? 'ടി.കെ.എം. കോളേജ് ഓഫ് എൻജിനീയറിങ്, കൊല്ലം' : 'TKM College of Engineering, Kollam'}</a>
+      </div>
+    </div>
   </div>;
 }
